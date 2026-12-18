@@ -1,0 +1,21 @@
+[package]
+name = "viewsysfo"
+version = "0.2.0"
+edition = "2024"
+
+[profile.dev]
+opt-level = 2
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[dependencies]
+sysinfo = { version = "*", default-features = false, features = ["system"] }
+crossterm = { version = "*", default-features = false, features = ["windows"] }
+clap = { version = "*", default-features = false, features = ["std", "derive", "help", "usage"] }
+ctrlc = "*"
+tabled = { version = "*", default-features = false, features = ["std", "derive"] }
