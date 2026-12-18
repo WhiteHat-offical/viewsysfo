@@ -3,6 +3,10 @@ name = "viewsysfo"
 version = "0.2.0"
 edition = "2024"
 
+[build]
+rustflags = ["-C", "target-cpu=native"]
+
+
 [profile.dev]
 opt-level = 2
 
@@ -14,6 +18,8 @@ panic = "abort"
 strip = true
 
 [dependencies]
+toml = "*"
+serde = { version = "1", features = ["derive"] }
 sysinfo = { version = "*", default-features = false, features = ["system"] }
 crossterm = { version = "*", default-features = false, features = ["windows"] }
 clap = { version = "*", default-features = false, features = ["std", "derive", "help", "usage"] }
